@@ -1,0 +1,138 @@
+#DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR PADA FILE PHP
+## TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3
+
+Nama Mahasiswa : Reffina listian putri 
+NPM : 2514101008
+Mata Kuliah : Pengembangan Aplikasi Berbasis Web  
+Semester : 3
+
+---
+
+1. ERROR SYNTAX (VARIABLE DEFINITION)
+
+File : "Proses-pendaftaran-2.php"
+Kode Awal :
+
+sekolah = $_POST['sekolah_asal'];
+
+Pesan Error : "Parse error: syntax error, unexpected token "=""
+Jenis Error : PHP Syntax Error
+Penyebab : Variabel sekolah tidak menggunakan tanda "$" di awal penulisan variabel PHP.
+Perbaikan : Menambahkan tanda "$" sebelum nama variabel sekolah.
+Kode Baru :
+
+$sekolah = $_POST['sekolah_asal'];
+
+---
+
+2. ERROR FILE CONNECTION (INCLUDE)
+
+File : "Proses-pendaftaran-2.php"
+Kode Awal :
+
+include("koneksi.php");
+
+Pesan Error : "Warning: include(): Failed to open stream: No such file or directory"
+Jenis Error : PHP File/Path Error
+Penyebab : Nama file yang dipanggil pada perintah include tidak sesuai dengan nama file koneksi yang digunakan dalam project.
+Perbaikan : Menyesuaikan nama file yang dipanggil dengan nama file sebenarnya, yaitu "Koneksi.php".
+Kode Baru :
+
+include("Koneksi.php");
+
+---
+
+3. ERROR DATABASE CONNECTION
+
+File : "Koneksi.php"
+Kode Awal :
+
+$db = mysqli_connect($server, $user, $password, $nama_database);
+
+Pesan Error : "Gagal terhubung dengan database"
+Jenis Error : Database Connection Error
+Penyebab : Koneksi database gagal karena MySQL belum aktif, nama database tidak sesuai, atau username dan password database salah.
+Perbaikan : Memastikan MySQL aktif di XAMPP serta memeriksa nama database, username, dan password yang digunakan.
+Kode Baru :
+
+$db = mysqli_connect(
+    $server,
+    $user,
+    $password,
+    $nama_database
+);
+
+if (!$db) {
+    die("Gagal terhubung dengan database: " .
+        mysqli_connect_error());
+}
+
+---
+
+4. ERROR DATABASE QUERY (INSERT DATA)
+
+File : "Proses-pendaftaran-2.php"
+Kode Awal :
+
+VALUE ('$nama', '$alamat', '$jk', '$agama', '$sekolah')
+
+Pesan Error : "SQL syntax error" atau query gagal dijalankan.
+Jenis Error : SQL Query Error
+Penyebab : Penulisan perintah SQL kurang tepat dan penggunaan variabel secara langsung pada query dapat menyebabkan risiko SQL Injection.
+Perbaikan : Menggunakan perintah "VALUES" dan prepared statement agar proses penyimpanan data lebih aman.
+Kode Baru :
+
+$sql = "INSERT INTO calon_siswa
+(nama, alamat, jenis_kelamin, agama, sekolah_asal)
+VALUES (?, ?, ?, ?, ?)";
+
+$stmt = mysqli_prepare($db, $sql);
+
+---
+
+5. ERROR INPUT DATA (UNDEFINED ARRAY KEY)
+
+File : "Proses-pendaftaran-2.php"
+Kode Awal :
+
+$jk = $_POST['jenis_kelamin'];
+
+Pesan Error : "Warning: Undefined array key "jenis_kelamin""
+Jenis Error : PHP Warning
+Penyebab : Program mencoba mengambil data jenis kelamin dari formulir, tetapi data tersebut belum dikirim atau belum dipilih oleh pengguna.
+Perbaikan : Menambahkan atribut "required" pada pilihan jenis kelamin dan melakukan validasi sebelum data diproses.
+Kode Baru :
+
+$jk = $_POST['jenis_kelamin'] ?? '';
+
+if (empty($jk)) {
+    die("Jenis kelamin wajib dipilih!");
+}
+
+---
+
+6. ERROR REDIRECT (FILE NOT FOUND)
+
+File : "Proses-pendaftaran-2.php"
+Kode Awal :
+
+header('Location: index.php?status=sukses');
+
+Pesan Error : Halaman "index.php" tidak ditemukan (404 Not Found).
+Jenis Error : File/Path Error
+Penyebab : Program diarahkan ke halaman "index.php", sedangkan file tersebut tidak tersedia dalam folder project.
+Perbaikan : Mengubah tujuan redirect ke halaman formulir pendaftaran yang tersedia.
+Kode Baru :
+
+header('Location: Form-daftar.php?status=sukses');
+exit;
+
+---
+
+KESIMPULAN
+
+Berdasarkan pemeriksaan file PHP pada aplikasi pendaftaran siswa baru, ditemukan beberapa kesalahan, yaitu kesalahan penulisan variabel, pemanggilan file koneksi, koneksi database, query SQL, pengambilan data formulir, dan pengalihan halaman.
+
+Kesalahan tersebut diperbaiki dengan memperbaiki sintaks PHP, menyesuaikan nama file, memeriksa koneksi database, menggunakan prepared statement, menambahkan validasi input, dan memperbaiki tujuan redirect.
+
+Dengan perbaikan tersebut, proses PHP diharapkan dapat berjalan dengan baik dan data pendaftaran dapat disimpan ke dalam database.
