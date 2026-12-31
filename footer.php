@@ -1,0 +1,1 @@
+<footer class="footer"><strong>Wisata Situ Ciburuy</strong><p>Desa Ciburuy, Kecamatan Padalarang, Kabupaten Bandung Barat, Jawa Barat.</p><small>© <?= date('Y') ?> Website Promosi Wisata Situ Ciburuy · Tugas Capstone</small></footer><script src="assets/script.js"></script></body></html>
